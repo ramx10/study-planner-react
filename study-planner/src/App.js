@@ -5,7 +5,8 @@ import { StatsCards } from "./components/StatsCards";
 import { TaskComposer } from "./components/TaskComposer";
 import { TaskControls } from "./components/TaskControls";
 import { TaskList } from "./components/TaskList";
-import { DeploymentStatus } from "./components/DeploymentStatus";
+import { FocusTimer } from "./components/FocusTimer";
+import { StudyInsights } from "./components/StudyInsights";
 import { useLocalStorageState } from "./hooks/useLocalStorageState";
 import { filterTasks, getStats } from "./utils/taskUtils";
 
@@ -13,6 +14,7 @@ const STORAGE_KEY = "study_planner_tasks_v1";
 
 function App() {
   const [tasks, setTasks] = useLocalStorageState(STORAGE_KEY, []);
+  const [activePage, setActivePage] = useState("planner"); // planner | insights
 
   const [query, setQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState("All");
@@ -67,57 +69,61 @@ function App() {
       <Navbar />
 
       <main className="app-main">
-        <section className="grid">
-          <div className="col-span-12">
-            <StatsCards stats={stats} />
-          </div>
+        <div className="page-switcher">
+          <button
+            className={`page-switcher__btn ${activePage === "planner" ? "page-switcher__btn--active" : ""}`}
+            onClick={() => setActivePage("planner")}
+          >
+            Planner
+          </button>
+          <button
+            className={`page-switcher__btn ${activePage === "insights" ? "page-switcher__btn--active" : ""}`}
+            onClick={() => setActivePage("insights")}
+          >
+            Study Insights
+          </button>
+        </div>
 
-          <div className="col-span-12 col-span-lg-8 stack">
-            <div className="panel">
-              <div className="panel__header">
-                <div className="panel__title">Tasks</div>
-                <div className="panel__subtitle">Add, organize, and track your study plan.</div>
-              </div>
-
-              <TaskComposer onAdd={addTask} />
-              <TaskControls
-                query={query}
-                onQueryChange={setQuery}
-                category={filterCategory}
-                onCategoryChange={setFilterCategory}
-                status={filterStatus}
-                onStatusChange={setFilterStatus}
-                onClearCompleted={clearCompleted}
-                completedCount={stats.completed}
-              />
-
-              <TaskList tasks={visibleTasks} onToggleCompleted={toggleCompleted} onDelete={deleteTask} />
+        {activePage === "planner" ? (
+          <section className="grid">
+            <div className="col-span-12">
+              <StatsCards stats={stats} />
             </div>
-          </div>
 
-          <div className="col-span-12 col-span-lg-4 stack">
-            <DeploymentStatus />
-            <div className="panel panel--hint">
-              <div className="panel__header">
-                <div className="panel__title">DevOps Integration (Concept)</div>
-                <div className="panel__subtitle">
-                  Jenkins builds → Docker packages → Nginx serves → ArgoCD deploys (GitOps).
+            <div className="col-span-12 col-span-lg-8 stack">
+              <div className="panel">
+                <div className="panel__header">
+                  <div className="panel__title">Tasks</div>
+                  <div className="panel__subtitle">Add, organize, and track your study plan.</div>
                 </div>
+
+                <TaskComposer onAdd={addTask} />
+                <TaskControls
+                  query={query}
+                  onQueryChange={setQuery}
+                  category={filterCategory}
+                  onCategoryChange={setFilterCategory}
+                  status={filterStatus}
+                  onStatusChange={setFilterStatus}
+                  onClearCompleted={clearCompleted}
+                  completedCount={stats.completed}
+                />
+
+                <TaskList tasks={visibleTasks} onToggleCompleted={toggleCompleted} onDelete={deleteTask} />
               </div>
-              <ul className="hint-list">
-                <li>
-                  Keep the UI state in <span className="mono">localStorage</span> for a lightweight frontend-only demo.
-                </li>
-                <li>
-                  CI can run <span className="mono">npm test</span> + <span className="mono">npm run build</span>.
-                </li>
-                <li>
-                  ArgoCD sync would pull the container tag/manifest changes from Git.
-                </li>
-              </ul>
             </div>
-          </div>
-        </section>
+
+            <div className="col-span-12 col-span-lg-4 stack stack--match">
+              <FocusTimer className="panel--fill-height" />
+            </div>
+          </section>
+        ) : (
+          <section className="grid">
+            <div className="col-span-12">
+              <StudyInsights tasks={tasks} />
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );

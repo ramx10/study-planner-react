@@ -1,0 +1,266 @@
+.composer {
+  padding: 0 16px 14px;
+}
+
+.composer__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (min-width: 980px) {
+  .composer__row {
+    grid-template-columns: 2.2fr 1fr 1fr 1fr auto;
+  }
+}
+
+.field__label {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.85rem;
+  margin: 0 0 8px 2px;
+}
+
+.field--sm .input {
+  min-width: 0;
+}
+
+.controls {
+  padding: 10px 16px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.controls__left {
+  flex: 1;
+}
+
+.controls__right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.control__icon {
+  position: absolute;
+  left: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.input--search {
+  padding-left: 38px;
+}
+
+.control--select .control__icon {
+  position: static;
+}
+
+.task-list {
+  padding: 10px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-card {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  padding: 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.task-card--overdue {
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 24px 70px rgba(239, 68, 68, 0.10);
+}
+
+.task-card--done {
+  opacity: 0.78;
+}
+
+.check {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.check:hover {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.check--on {
+  background: rgba(34, 197, 94, 0.20);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.task-card__body {
+  min-width: 0;
+}
+
+.task-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.task-title {
+  font-weight: 850;
+  letter-spacing: 0.1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-card--done .task-title {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+  display: grid;
+  place-items: center;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.task-card__meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.badge--muted {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.badge--category {
+  border-color: rgba(59, 130, 246, 0.25);
+  background: rgba(59, 130, 246, 0.10);
+}
+
+.badge--cat-study {
+  border-color: rgba(99, 102, 241, 0.28);
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.badge--cat-coding {
+  border-color: rgba(34, 211, 238, 0.28);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.badge--cat-gym {
+  border-color: rgba(34, 197, 94, 0.26);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.badge--cat-personal {
+  border-color: rgba(244, 114, 182, 0.28);
+  background: rgba(244, 114, 182, 0.12);
+}
+
+/* Priority colors: Low green, Medium yellow, High red */
+.badge--prio-low {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.badge--prio-med {
+  border-color: rgba(234, 179, 8, 0.40);
+  background: rgba(234, 179, 8, 0.14);
+}
+
+.badge--prio-high {
+  border-color: rgba(239, 68, 68, 0.42);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.badge--due {
+  border-color: rgba(148, 163, 184, 0.30);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.badge--overdue {
+  border-color: rgba(239, 68, 68, 0.48);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.empty {
+  padding: 22px 10px 12px;
+  text-align: center;
+}
+
+.empty__title {
+  font-weight: 900;
+}
+
+.empty__subtitle {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.65);
+}
+

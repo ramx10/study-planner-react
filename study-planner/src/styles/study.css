@@ -1,0 +1,116 @@
+.study-panel {
+  padding: 6px 16px 16px;
+}
+
+.mode-tabs {
+  display: inline-flex;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mode-tab {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.8);
+  background: transparent;
+  cursor: pointer;
+}
+
+.mode-tab--active {
+  background: rgba(99, 102, 241, 0.35);
+  color: #fff;
+}
+
+.timer-value {
+  margin-top: 14px;
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.progress {
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.95), rgba(34, 211, 238, 0.95));
+  transition: width 0.2s ease;
+}
+
+.timer-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.insight-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.insight-item {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.insight-item__k {
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insight-item__v {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.tone--warn {
+  color: rgba(234, 179, 8, 0.96);
+}
+
+.tone--bad {
+  color: rgba(239, 68, 68, 0.96);
+}
+
+.category-progress {
+  margin-top: 14px;
+}
+
+.category-progress__title {
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.category-row {
+  margin-bottom: 10px;
+}
+
+.category-row__meta {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
